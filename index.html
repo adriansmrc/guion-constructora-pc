@@ -28,21 +28,35 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;m
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
 /* Hero */
-header.hero{position:relative;overflow:hidden;padding:64px 0 40px}
+header.hero{padding:64px 0 44px}
 .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:14px 0 0;max-width:14ch}
-.beams{position:absolute;inset:0;pointer-events:none;opacity:.55}
-.beam{position:absolute;height:6px;border-radius:3px;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
-.beam.b1{background:var(--blue);width:38%;right:-4%;top:24%;animation-delay:.1s}
-.beam.b2{background:var(--tom);width:28%;right:6%;top:32%;animation-delay:.3s}
-.beam.b3{background:var(--green);width:46%;right:-10%;top:40%;animation-delay:.5s}
-@keyframes grow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+.tri{display:flex;gap:6px;margin-top:22px}
+.tri span{height:4px;width:44px;border-radius:2px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.tri span:nth-child(1){background:var(--blue)}
+.tri span:nth-child(2){background:var(--tom);animation-delay:.15s}
+.tri span:nth-child(3){background:var(--green);animation-delay:.3s}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-/* Info strip */
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:32px}
-.info div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+/* Info panel */
+.info{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.cell{padding:20px 22px;border-left:1px solid var(--line);animation:up .7s ease both}
+.cell:first-child{border-left:0;display:flex;gap:16px;align-items:flex-start}
+.cell:nth-child(2){animation-delay:.08s}.cell:nth-child(3){animation-delay:.16s}.cell:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
 .info .k{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
-.info .v{font-weight:600;margin-top:2px}
-.info .s{font-size:13px;color:var(--muted)}
+.info .v{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.25;margin-top:6px}
+.info .s{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
+.phone{flex:none;width:38px;height:66px;border:1.5px solid var(--ink);border-radius:8px;padding:3px;display:grid;grid-template-rows:1fr 1fr;gap:3px;opacity:.85}
+.phone i{border-radius:4px;background:var(--blue-soft);position:relative}
+.phone i:last-child{background:var(--tom-soft)}
+.phone i::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--blue)}
+.phone i:last-child::after{background:var(--tom)}
+@media (max-width:860px){
+  .info{grid-template-columns:1fr 1fr}
+  .cell:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+  .cell:nth-child(2){border-left:0}
+  .cell:nth-child(4){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+}
 
 section{padding:40px 0 56px;border-top:1px solid var(--line)}
 section h2{font-size:clamp(26px,3.4vw,34px);margin:6px 0 20px}
@@ -92,15 +106,15 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
 <body>
 
 <header class="hero">
-  <div class="beams" aria-hidden="true"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div></div>
   <div class="wrap">
     <div class="eyebrow">Guion de grabación · Constructora PC</div>
     <h1>Nuestros recientes proyectos</h1>
+    <div class="tri" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="info">
-      <div><div class="k">Formato</div><div class="v">Reel 9:16 · doble pantalla</div><div class="s">Pantalla dividida arriba / abajo. Las personas salen todo el tiempo, centradas en su mitad.</div></div>
-      <div><div class="k">Lugar</div><div class="v">Constructora PC</div></div>
-      <div><div class="k">Horario</div><div class="v">10:00 – 12:30</div><div class="s">20–25 min por persona</div></div>
-      <div><div class="k">Equipo</div><div class="v">Trípode, cámara y micrófonos</div></div>
+      <div class="cell"><div class="phone" aria-hidden="true"><i></i><i></i></div><div><div class="k">Formato</div><div class="v">Reel 9:16 · doble pantalla</div><div class="s">Pantalla dividida arriba / abajo. Siempre en cuadro, centrados en su mitad.</div></div></div>
+      <div class="cell"><div class="k">Lugar</div><div class="v">Constructora PC</div></div>
+      <div class="cell"><div class="k">Horario</div><div class="v">10:00&nbsp;–&nbsp;12:30</div><div class="s">20–25 min por persona</div></div>
+      <div class="cell"><div class="k">Equipo</div><div class="v">Trípode, cámara y micrófonos</div></div>
     </div>
   </div>
 </header>
