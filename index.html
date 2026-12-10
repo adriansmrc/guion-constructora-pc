@@ -22,126 +22,71 @@
   }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
 /* Hero */
-header.hero{position:relative;overflow:hidden;padding:72px 0 56px;border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:14px 0 16px;max-width:14ch}
-.hero p{color:var(--muted);max-width:52ch;margin:0}
+header.hero{position:relative;overflow:hidden;padding:64px 0 40px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:14px 0 0;max-width:14ch}
 .beams{position:absolute;inset:0;pointer-events:none;opacity:.55}
 .beam{position:absolute;height:6px;border-radius:3px;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
-.beam.b1{background:var(--blue);width:38%;right:-4%;top:22%;animation-delay:.1s}
-.beam.b2{background:var(--tom);width:28%;right:6%;top:30%;animation-delay:.3s}
-.beam.b3{background:var(--green);width:46%;right:-10%;top:38%;animation-delay:.5s}
+.beam.b1{background:var(--blue);width:38%;right:-4%;top:24%;animation-delay:.1s}
+.beam.b2{background:var(--tom);width:28%;right:6%;top:32%;animation-delay:.3s}
+.beam.b3{background:var(--green);width:46%;right:-10%;top:40%;animation-delay:.5s}
 @keyframes grow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
-.cast{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:500;font-size:14px;cursor:pointer;transition:transform .2s,border-color .2s;color:var(--ink);text-decoration:none}
-.chip:hover{transform:translateY(-2px)}
-.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:600}
-.c-blue .dot{background:var(--blue)} .c-tom .dot{background:var(--tom)} .c-green .dot{background:var(--green)}
 
-section{padding:56px 0;border-bottom:1px solid var(--line)}
-section h2{font-size:clamp(26px,3.4vw,34px);margin:8px 0 28px}
+/* Info strip */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:32px}
+.info div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.info .k{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
+.info .v{font-weight:600;margin-top:2px}
+.info .s{font-size:13px;color:var(--muted)}
 
-/* Logistics */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
-.card .k{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
-.card .v{font-family:Fraunces,serif;font-size:22px;margin-top:6px;line-height:1.25}
-.card .s{color:var(--muted);font-size:14px;margin-top:4px}
-.card svg{width:28px;height:28px;stroke:var(--ink);opacity:.7;margin-bottom:10px}
+section{padding:40px 0 56px;border-top:1px solid var(--line)}
+section h2{font-size:clamp(26px,3.4vw,34px);margin:6px 0 20px}
 
-/* Timeline */
-.timeline{position:relative;margin-top:8px}
-.track{position:relative;height:64px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg{position:absolute;top:8px;bottom:8px;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.in .seg{transform:scaleX(1)}
-.seg small{display:block;font-weight:500;opacity:.85}
-.seg.blue{background:var(--blue)} .seg.tom{background:var(--tom)} .seg.green{background:var(--green)}
-.seg.buf{background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);color:var(--muted)}
-.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
-.sched{margin-top:22px;display:grid;gap:8px}
-.row{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;border-left:4px solid var(--c,var(--line))}
-.row .t{font-variant-numeric:tabular-nums;font-weight:600}
-.row .d{color:var(--muted);font-size:14px}
+/* Filters */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:14px;font-weight:500;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.filters button i{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.filters [data-f="blue"] i{background:var(--blue)} .filters [data-f="tom"] i{background:var(--tom)} .filters [data-f="green"] i{background:var(--green)}
+.filters button[aria-pressed="true"]{color:#fff;border-color:transparent}
+.filters [data-f="all"][aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.filters [data-f="blue"][aria-pressed="true"]{background:var(--blue)}
+.filters [data-f="tom"][aria-pressed="true"]{background:var(--tom)}
+.filters [data-f="green"][aria-pressed="true"]{background:var(--green)}
+.filters button[aria-pressed="true"] i{background:#fff}
+.progress{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* Framing diagram */
-.frame-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
-.frame{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
-.frame svg{width:100%;height:auto;display:block}
-.guide{stroke:var(--muted);stroke-dasharray:4 4;opacity:.5}
-.person{animation:breathe 4s ease-in-out infinite}
-.p2{animation-delay:-2s}
-@keyframes breathe{50%{transform:translateY(-2px)}}
-ul.tips{padding-left:18px;margin:0}
-ul.tips li{margin-bottom:8px}
-
-/* Script */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.filters button{font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:all .2s}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.line{display:grid;grid-template-columns:44px 140px 1fr;gap:14px;align-items:start;padding:16px 18px;border-radius:12px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);transition:opacity .35s,transform .35s}
-.line .n{font-family:Fraunces,serif;font-size:20px;color:var(--muted)}
-.line .who{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
-.line .who i{width:10px;height:10px;border-radius:50%;display:inline-block}
+/* Lines */
+.line{display:grid;grid-template-columns:36px 120px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:12px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);transition:opacity .3s,background .3s,transform .3s}
+.line.blue{--c:var(--blue);--cs:var(--blue-soft)} .line.tom{--c:var(--tom);--cs:var(--tom-soft)} .line.green{--c:var(--green);--cs:var(--green-soft)}
+.line .n{font-family:Fraunces,serif;font-size:18px;color:var(--muted)}
+.line .who{font-weight:600;font-size:14px;color:var(--c)}
 .line .txt{font-size:18px;line-height:1.5}
-.line.dim{opacity:.28;transform:scale(.99)}
-.line.blue{border-left:4px solid var(--blue)} .line.blue .who i{background:var(--blue)}
-.line.tom{border-left:4px solid var(--tom)}   .line.tom .who i{background:var(--tom)}
-.line.green{border-left:4px solid var(--green)} .line.green .who i{background:var(--green)}
+.line.dim{opacity:.25}
+.line.focus{background:var(--cs);transform:translateX(4px)}
+.line.done .txt{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.rec{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.rec:hover{border-color:var(--c);color:var(--c)}
+.line.done .rec{background:var(--c);border-color:var(--c);color:#fff}
+.rec svg{width:14px;height:14px}
 .pending{background:var(--tom-soft);color:var(--tom);padding:0 6px;border-radius:4px;font-weight:600}
+.reset{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;margin-top:12px}
 
-/* Personal sheets */
-.sheets{display:grid;gap:22px}
-.sheet{border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
-.sheet-head{padding:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end;color:#fff;position:relative;overflow:hidden}
-.sheet.blue .sheet-head{background:var(--blue)} .sheet.tom .sheet-head{background:var(--tom)} .sheet.green .sheet-head{background:var(--green)}
-.sheet-head::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border:2px solid rgba(255,255,255,.18);border-radius:50%;animation:spin 18s linear infinite}
-.sheet-head::before{content:"";position:absolute;right:30px;top:20px;width:90px;height:90px;border:2px dashed rgba(255,255,255,.18);border-radius:50%;animation:spin 26s linear infinite reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sheet-head h3{font-size:32px}
-.sheet-head .meta{font-size:14px;opacity:.9;text-align:right;position:relative;z-index:1}
-.sheet-head .eyebrow{color:rgba(255,255,255,.8)}
-.sheet-body{padding:8px 24px 24px}
-.take{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
-.take:last-child{border-bottom:0}
-.take .badge{font-size:12px;font-weight:600;color:var(--muted);background:var(--bg);border-radius:6px;padding:3px 8px;margin-top:4px;white-space:nowrap}
-.take .txt{font-size:20px;line-height:1.5;font-family:Fraunces,serif}
-.take .ctx{font-size:13px;color:var(--muted);font-family:Inter,sans-serif;margin-top:6px}
-.take label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;margin-top:6px;white-space:nowrap}
-.take input{accent-color:var(--ink);width:18px;height:18px}
-.take.done .txt{opacity:.45;text-decoration:line-through;text-decoration-thickness:1px}
-.sheet-actions{display:flex;gap:8px;padding:0 24px 22px;flex-wrap:wrap}
-.btn{font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.btn:hover{border-color:var(--ink)}
+footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
 
-/* Prompter */
-.prompter{position:fixed;inset:0;background:#0E1012;color:#F3EFE8;display:none;flex-direction:column;z-index:50}
-.prompter.open{display:flex}
-.prompter .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:14px;border-bottom:4px solid var(--pc)}
-.prompter .stage{flex:1;display:grid;place-items:center;padding:24px;text-align:center}
-.prompter .big{font-family:Fraunces,serif;font-size:clamp(28px,5.5vw,64px);line-height:1.25;max-width:22ch;animation:fade .4s ease}
-.prompter .nav{display:flex;justify-content:center;gap:12px;padding:20px}
-.prompter .btn{background:#1F2327;color:#F3EFE8;border-color:#33383D}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}}
-
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
-.reveal.in{opacity:1;transform:none}
-footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
-
-@media (max-width:720px){
-  .frame-wrap{grid-template-columns:1fr}
-  .line{grid-template-columns:1fr;gap:4px}
-  .line .n{font-size:14px}
-  .row{grid-template-columns:1fr;gap:2px}
-  .seg small{display:none}
-  .seg{font-size:11px;padding:6px}
+@media (max-width:640px){
+  .line{grid-template-columns:1fr auto;gap:4px 12px}
+  .line .n{display:none}
+  .line .who{grid-column:1}
+  .line .txt{grid-column:1/-1;grid-row:2}
+  .line .rec{grid-column:2;grid-row:1}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.seg{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -151,200 +96,94 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
   <div class="wrap">
     <div class="eyebrow">Guion de grabación · Constructora PC</div>
     <h1>Nuestros recientes proyectos</h1>
-    <p>Video en formato doble pantalla con tres voces. Cada persona tiene su color, sus líneas y su horario. Toca tu nombre para ir directo a tu hoja.</p>
-    <div class="cast">
-      <a class="chip c-blue" href="#juan"><span class="dot">JD</span>Juan Diego</a>
-      <a class="chip c-tom" href="#monica"><span class="dot">M</span>Mónica</a>
-      <a class="chip c-green" href="#pedro"><span class="dot">P</span>Pedro</a>
+    <div class="info">
+      <div><div class="k">Formato</div><div class="v">Reel 9:16 · doble pantalla</div><div class="s">Pantalla dividida arriba / abajo. Las personas salen todo el tiempo, centradas en su mitad.</div></div>
+      <div><div class="k">Lugar</div><div class="v">Constructora PC</div></div>
+      <div><div class="k">Horario</div><div class="v">10:00 – 12:30</div><div class="s">20–25 min por persona</div></div>
+      <div><div class="k">Equipo</div><div class="v">Trípode, cámara y micrófonos</div></div>
     </div>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <div class="eyebrow reveal">Producción</div>
-    <h2 class="reveal">Datos de la grabación</h2>
-    <div class="grid">
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <div class="k">Lugar</div><div class="v">Constructora PC</div><div class="s">Instalaciones de la empresa</div>
+    <div class="eyebrow">Guion completo</div>
+    <h2>Orden del video</h2>
+    <div class="bar">
+      <div class="filters" role="group" aria-label="Filtrar por persona">
+        <button data-f="all" aria-pressed="true"><i></i>Todos</button>
+        <button data-f="blue" aria-pressed="false"><i></i>Juan Diego</button>
+        <button data-f="tom" aria-pressed="false"><i></i>Mónica</button>
+        <button data-f="green" aria-pressed="false"><i></i>Pedro</button>
       </div>
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <div class="k">Horario</div><div class="v">10:00 – 12:30</div><div class="s">20–25 min por persona</div>
-      </div>
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/></svg>
-        <div class="k">Formato</div><div class="v">Doble pantalla</div><div class="s">Siempre en cuadro · personaje centrado</div>
-      </div>
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/><path d="M9 17v4M6 21h6"/></svg>
-        <div class="k">Equipo</div><div class="v">Trípode · Cámara · Micrófonos</div><div class="s">Setup fijo para las tres tomas</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow reveal">Agenda</div>
-    <h2 class="reveal">Bloques de grabación</h2>
-    <div class="timeline reveal" id="tl">
-      <div class="track">
-        <div class="seg buf"   style="left:0%;width:6.67%">Setup</div>
-        <div class="seg blue"  style="left:6.67%;width:16.67%">Juan Diego<small>10:10 – 10:35</small></div>
-        <div class="seg buf"   style="left:23.33%;width:3.33%"></div>
-        <div class="seg tom"   style="left:26.67%;width:16.67%;transition-delay:.15s">Mónica<small>10:40 – 11:05</small></div>
-        <div class="seg buf"   style="left:43.33%;width:3.33%"></div>
-        <div class="seg green" style="left:46.67%;width:16.67%;transition-delay:.3s">Pedro<small>11:10 – 11:35</small></div>
-        <div class="seg buf"   style="left:63.33%;width:36.67%;transition-delay:.45s">Repeticiones y tomas de apoyo<small>11:35 – 12:30</small></div>
-      </div>
-      <div class="ticks"><span>10:00</span><span>10:30</span><span>11:00</span><span>11:30</span><span>12:00</span><span>12:30</span></div>
-    </div>
-    <div class="sched">
-      <div class="row reveal"><span class="t">10:00 – 10:10</span><span>Montaje: trípode, cámara, micrófonos, prueba de luz y audio</span><span class="d">Equipo</span></div>
-      <div class="row reveal" style="--c:var(--blue)"><span class="t">10:10 – 10:35</span><span>Juan Diego · 3 líneas</span><span class="d">~25 min</span></div>
-      <div class="row reveal" style="--c:var(--tom)"><span class="t">10:40 – 11:05</span><span>Mónica · 3 líneas</span><span class="d">~25 min</span></div>
-      <div class="row reveal" style="--c:var(--green)"><span class="t">11:10 – 11:35</span><span>Pedro · 4 líneas</span><span class="d">~25 min</span></div>
-      <div class="row reveal"><span class="t">11:35 – 12:30</span><span>Repeticiones, frases pendientes y planos de apoyo</span><span class="d">Margen</span></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap frame-wrap">
-    <div class="frame reveal">
-      <svg viewBox="0 0 400 240" role="img" aria-label="Esquema de doble pantalla con dos personas centradas">
-        <rect x="1" y="1" width="398" height="238" rx="10" fill="none" stroke="currentColor" opacity=".25"/>
-        <line x1="200" y1="1" x2="200" y2="239" stroke="currentColor" opacity=".35" stroke-width="2"/>
-        <line class="guide" x1="100" y1="10" x2="100" y2="230"/><line class="guide" x1="300" y1="10" x2="300" y2="230"/>
-        <line class="guide" x1="10" y1="80" x2="390" y2="80"/>
-        <g class="person"><circle cx="100" cy="92" r="26" fill="var(--blue)"/><path d="M48 239c0-44 22-92 52-92s52 48 52 92z" fill="var(--blue)"/></g>
-        <g class="person p2"><circle cx="300" cy="92" r="26" fill="var(--tom)"/><path d="M248 239c0-44 22-92 52-92s52 48 52 92z" fill="var(--tom)"/></g>
-        <text x="100" y="26" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6" font-family="Inter">PANTALLA A</text>
-        <text x="300" y="26" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6" font-family="Inter">PANTALLA B</text>
-      </svg>
-    </div>
-    <div class="reveal">
-      <div class="eyebrow">Encuadre</div>
-      <h2 style="margin-bottom:16px">Doble pantalla, siempre en cuadro</h2>
-      <ul class="tips">
-        <li>Cada persona se graba <b>centrada</b> en su mitad: ojos sobre el tercio superior.</li>
-        <li>Plano medio, mismo alto de cámara y distancia para los tres, así las mitades empatan.</li>
-        <li>Todos aparecen todo el tiempo: quien no habla <b>escucha y reacciona</b> (graba 10–15 s de escucha al final de tu bloque).</li>
-        <li>Mirada a cámara, pausa de 2 s antes y después de cada línea.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow reveal">Guion completo</div>
-    <h2 class="reveal">Orden del video</h2>
-    <div class="filters" role="group" aria-label="Filtrar por persona">
-      <button data-f="all" aria-pressed="true">Todos</button>
-      <button data-f="blue" aria-pressed="false">Juan Diego</button>
-      <button data-f="tom" aria-pressed="false">Mónica</button>
-      <button data-f="green" aria-pressed="false">Pedro</button>
+      <span class="progress" id="progress"></span>
     </div>
     <div id="script"></div>
+    <button class="reset" id="reset">Reiniciar marcas</button>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="eyebrow reveal">Hojas individuales</div>
-    <h2 class="reveal">Tu guion</h2>
-    <div class="sheets" id="sheets"></div>
-  </div>
-</section>
-
-<footer><div class="wrap">Constructora PC · Guion “Nuestros recientes proyectos” · Grabación 10:00 – 12:30</div></footer>
-
-<div class="prompter" id="prompter" aria-modal="true" role="dialog">
-  <div class="bar"><span id="pName"></span><span id="pCount"></span><button class="btn" id="pClose">Cerrar ✕</button></div>
-  <div class="stage"><div class="big" id="pText"></div></div>
-  <div class="nav"><button class="btn" id="pPrev">← Anterior</button><button class="btn" id="pNext">Siguiente →</button></div>
-</div>
+<footer><div class="wrap">Constructora PC · Guion “Nuestros recientes proyectos”</div></footer>
 
 <script>
-const P = {
-  blue:  {name:"Juan Diego", id:"juan",   time:"10:10 – 10:35", color:"var(--blue)"},
-  tom:   {name:"Mónica",     id:"monica", time:"10:40 – 11:05", color:"var(--tom)"},
-  green: {name:"Pedro",      id:"pedro",  time:"11:10 – 11:35", color:"var(--green)"}
-};
+const P = {blue:"Juan Diego", tom:"Mónica", green:"Pedro"};
+const HASH = {juan:"blue", monica:"tom", pedro:"green"};
 const S = [
-  ["blue","¿Tienes un proyecto grande por construir?","Apertura · gancho"],
-  ["tom","Te contamos algunos de nuestros últimos proyectos,","Continúa la frase de Juan Diego"],
-  ["green","donde hicimos estructuras metálicas de alta calidad.","Cierra la frase de Mónica"],
-  ["green","La Escuela Francesa necesita un paso amplio y libre para sus estudiantes, y estamos desarrollando diez arcos de acero.","Proyecto 1"],
-  ["tom","Una universidad quería estrenar aulas al volver de vacaciones. Hicimos 80 toneladas de acero en 45 días.","Proyecto 2 · remarcar las cifras"],
-  ["blue","Nuestro rol fue clave en grandes proyectos comerciales, como Plaza Floresta y Fidaustro.","Proyectos comerciales"],
-  ["green","Y en vivienda, como obra Villamar y Condominio Astudillo.","Proyectos de vivienda"],
-  ["blue","Garantizamos calidad desde el diseño hasta la obra gris.","Promesa de marca"],
-  ["tom","Diseño, fabricación y montaje con un mismo equipo. Con más de <span class='pending'>[N]</span> años de experiencia y 12 millones de kilos de acero montados en el país.","Cifras · confirmar años antes de grabar"],
-  ["green","¿Quieres construir tu próxima obra? Escríbenos.","Cierre · llamado a la acción"]
+  ["blue","¿Tienes un proyecto grande por construir?"],
+  ["tom","Te contamos algunos de nuestros últimos proyectos,"],
+  ["green","donde hicimos estructuras metálicas de alta calidad."],
+  ["green","La Escuela Francesa necesita un paso amplio y libre para sus estudiantes, y estamos desarrollando diez arcos de acero."],
+  ["tom","Una universidad quería estrenar aulas al volver de vacaciones. Hicimos 80 toneladas de acero en 45 días."],
+  ["blue","Nuestro rol fue clave en grandes proyectos comerciales, como Plaza Floresta y Fidaustro."],
+  ["green","Y en vivienda, como obra Villamar y Condominio Astudillo."],
+  ["blue","Garantizamos calidad desde el diseño hasta la obra gris."],
+  ["tom","Diseño, fabricación y montaje con un mismo equipo. Con más de <span class='pending'>[N]</span> años de experiencia y 12 millones de kilos de acero montados en el país."],
+  ["green","¿Quieres construir tu próxima obra? Escríbenos."]
 ];
+const KEY='guion-pc-grabado';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const done=load();
+const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>';
+const sc=document.getElementById('script');
+let filter='all';
 
-// Full script
-const sc = document.getElementById('script');
 S.forEach(([c,t],i)=>{
   const d=document.createElement('div');
-  d.className=`line ${c} reveal`; d.dataset.c=c;
-  d.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="who"><i></i>${P[c].name}</span><span class="txt">${t}</span>`;
+  d.className=`line ${c}${done[i]?' done':''}`; d.dataset.c=c; d.dataset.i=i;
+  d.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="who">${P[c]}</span><span class="txt">${t}</span>
+    <button class="rec" aria-pressed="${!!done[i]}">${check}<span>${done[i]?'Grabado':'Grabar'}</span></button>`;
   sc.appendChild(d);
 });
-document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const f=b.dataset.f;
-  sc.querySelectorAll('.line').forEach(l=>l.classList.toggle('dim',f!=='all'&&l.dataset.c!==f));
-});
 
-// Storage helpers
-const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const done=store.get('guion-pc-done');
-
-// Sheets
-const sh=document.getElementById('sheets');
-Object.entries(P).forEach(([c,p])=>{
-  const mine=S.map((s,i)=>({s,i})).filter(x=>x.s[0]===c);
-  const el=document.createElement('article');
-  el.className=`sheet ${c} reveal`; el.id=p.id;
-  el.innerHTML=`<div class="sheet-head"><div style="position:relative;z-index:1"><div class="eyebrow">Hoja de</div><h3>${p.name}</h3></div>
-    <div class="meta">${p.time}<br>${mine.length} líneas · Constructora PC</div></div>
-    <div class="sheet-body">${mine.map(({s,i})=>`
-      <div class="take${done[i]?' done':''}" data-i="${i}">
-        <span class="badge">Línea ${String(i+1).padStart(2,'0')}</span>
-        <div><div class="txt">${s[1]}</div><div class="ctx">${s[2]}${i>0?` · Antes habla ${P[S[i-1][0]].name}`:''}</div></div>
-        <label><input type="checkbox" ${done[i]?'checked':''}> Grabada</label>
-      </div>`).join('')}</div>
-    <div class="sheet-actions"><button class="btn" data-p="${c}">▶ Modo teleprompter</button></div>`;
-  sh.appendChild(el);
+function progress(){
+  const lines=[...sc.querySelectorAll('.line')].filter(l=>filter==='all'||l.dataset.c===filter);
+  const n=lines.filter(l=>l.classList.contains('done')).length;
+  document.getElementById('progress').textContent=`${n} de ${lines.length} grabadas`;
+}
+function setFilter(f){
+  filter=f;
+  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  sc.querySelectorAll('.line').forEach(l=>{
+    const mine=l.dataset.c===f;
+    l.classList.toggle('dim',f!=='all'&&!mine);
+    l.classList.toggle('focus',f!=='all'&&mine);
+  });
+  progress();
+}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+sc.addEventListener('click',e=>{
+  const b=e.target.closest('.rec'); if(!b) return;
+  const l=b.closest('.line'), i=l.dataset.i, on=!l.classList.contains('done');
+  l.classList.toggle('done',on); b.setAttribute('aria-pressed',on);
+  b.querySelector('span').textContent=on?'Grabado':'Grabar';
+  done[i]=on; save(done); progress();
 });
-sh.addEventListener('change',e=>{
-  const t=e.target.closest('.take'); if(!t) return;
-  t.classList.toggle('done',e.target.checked);
-  done[t.dataset.i]=e.target.checked; store.set('guion-pc-done',done);
-});
-
-// Prompter
-const pr=document.getElementById('prompter'); let cur=[],pos=0;
-function show(){document.getElementById('pText').innerHTML=cur[pos][1];document.getElementById('pText').style.animation='none';void document.getElementById('pText').offsetWidth;document.getElementById('pText').style.animation='';document.getElementById('pCount').textContent=`${pos+1} / ${cur.length}`}
-sh.addEventListener('click',e=>{
-  const b=e.target.closest('[data-p]'); if(!b) return;
-  const c=b.dataset.p; cur=S.filter(s=>s[0]===c); pos=0;
-  pr.style.setProperty('--pc',P[c].color); document.getElementById('pName').textContent=P[c].name;
-  pr.classList.add('open'); show();
-});
-document.getElementById('pNext').onclick=()=>{if(pos<cur.length-1){pos++;show()}};
-document.getElementById('pPrev').onclick=()=>{if(pos>0){pos--;show()}};
-document.getElementById('pClose').onclick=()=>pr.classList.remove('open');
-document.addEventListener('keydown',e=>{if(!pr.classList.contains('open'))return;if(e.key==='ArrowRight'||e.key===' ')document.getElementById('pNext').click();if(e.key==='ArrowLeft')document.getElementById('pPrev').click();if(e.key==='Escape')pr.classList.remove('open')});
-
-// Reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('reset').onclick=()=>{
+  sc.querySelectorAll('.line').forEach(l=>{l.classList.remove('done');l.querySelector('.rec span').textContent='Grabar';l.querySelector('.rec').setAttribute('aria-pressed',false)});
+  for(const k in done) delete done[k]; save(done); progress();
+};
+setFilter(HASH[location.hash.slice(1)]||'all');
 </script>
 </body>
 </html>
