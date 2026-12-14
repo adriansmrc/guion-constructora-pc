@@ -34,7 +34,7 @@ header.hero{padding:64px 0 44px}
 .tri span{height:4px;width:44px;border-radius:2px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
 .tri span:nth-child(1){background:var(--blue)}
 .tri span:nth-child(2){background:var(--tom);animation-delay:.15s}
-.tri span:nth-child(3){background:var(--green);animation-delay:.3s}
+.tri span:nth-child(3){background:var(--tom);animation-delay:.3s}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* Info panel */
@@ -109,7 +109,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
   <div class="wrap">
     <div class="eyebrow">Guion de grabación · Constructora PC</div>
     <h1>Nuestros recientes proyectos</h1>
-    <div class="tri" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="tri" aria-hidden="true"><span></span><span></span></div>
     <div class="info">
       <div class="cell"><div class="phone" aria-hidden="true"><i></i><i></i></div><div><div class="k">Formato</div><div class="v">Reel 9:16 · doble pantalla</div><div class="s">Pantalla dividida arriba / abajo. Siempre en cuadro, centrados en su mitad.</div></div></div>
       <div class="cell"><div class="k">Lugar</div><div class="v">Constructora PC</div></div>
@@ -128,7 +128,6 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
         <button data-f="all" aria-pressed="true"><i></i>Todos</button>
         <button data-f="blue" aria-pressed="false"><i></i>Juan Diego</button>
         <button data-f="tom" aria-pressed="false"><i></i>Mónica</button>
-        <button data-f="green" aria-pressed="false"><i></i>Pedro</button>
       </div>
       <span class="progress" id="progress"></span>
     </div>
@@ -140,21 +139,22 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
 <footer><div class="wrap">Constructora PC · Guion “Nuestros recientes proyectos”</div></footer>
 
 <script>
-const P = {blue:"Juan Diego", tom:"Mónica", green:"Pedro"};
-const HASH = {juan:"blue", monica:"tom", pedro:"green"};
+const P = {blue:"Juan Diego", tom:"Mónica"};
+const HASH = {juan:"blue", monica:"tom"};
 const S = [
-  ["green","¿Tienes un proyecto grande por construir?"],
-  ["tom","Te contamos algunos de nuestros últimos proyectos,"],
-  ["blue","donde hicimos estructuras metálicas de alta calidad."],
-  ["green","La Escuela Francesa necesita un paso amplio y libre para sus estudiantes, y estamos desarrollando diez arcos de acero."],
-  ["tom","Una universidad quería estrenar aulas al volver de vacaciones. Hicimos 80 toneladas de acero en 45 días."],
+  ["blue","¿Tienes un proyecto grande por construir? Te contamos algunos de nuestros últimos proyectos,"],
+  ["tom","donde hicimos estructuras metálicas de alta calidad."],
+  ["tom","La Escuela Francesa necesita un paso amplio y libre para sus estudiantes, donde estamos desarrollando diez arcos de acero."],
+  ["blue","Una universidad quería estrenar aulas al volver de vacaciones."],
+  ["tom","Hicimos 80 toneladas de acero en 45 días."],
   ["blue","Nuestro rol fue clave en grandes proyectos comerciales, como Plaza Floresta y Fidaustro."],
-  ["green","Y en vivienda, en obras como Villamar y el Condominio Astudillo."],
+  ["tom","Y en vivienda, obras como Villamar y el Condominio Astudillo."],
   ["blue","Garantizamos calidad desde el diseño hasta la obra gris."],
-  ["tom","Diseño, fabricación y montaje con un mismo equipo. Con más de 20 años de experiencia y 12 millones de kilos de acero montados en el país."],
-  ["green","¿Quieres construir tu próxima obra? Escríbenos."]
+  ["tom","Diseño, fabricación y montaje con un mismo equipo. Con más de 20 años de experiencia"],
+  ["blue","y más de 12 millones de kilos de acero montados en el país."],
+  ["tom","¿Quieres construir tu próxima obra? Escríbenos."]
 ];
-const KEY='guion-pc-grabado-v3';
+const KEY='guion-pc-grabado-v7';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
 const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
 const done=load();
